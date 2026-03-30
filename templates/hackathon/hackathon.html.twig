@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hackathons à venir{% endblock %}
+
+{% block body %}
+    <section class="p-6 space-y-6">
+        <header>
+            <h1 class="text-3xl font-bold">Les Hackathons à venir 🚀</h1>
+            <p class="text-gray-500">Découvrez les événements sur l'API (Port 8000)</p>
+        </header>
+
+        {% for message in app.flashes('error') %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% if hackathons is empty %}
+            <div class="bg-gray-100 p-10 text-center rounded-lg">
+                <p class="text-gray-500 italic">Aucun événement trouvé pour le moment.</p>
+            </div>
+        {% else %}
+            <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                {% for h in hackathons %}
+                    <article class="border rounded-xl p-5 shadow-sm hover:shadow-md transition bg-white">
+                        <h2 class="text-xl font-bold text-blue-600 mb-2">
+                            {{ h.theme|default('Hackathon sans titre') }}
+                        </h2>
+
+                        <p class="text-gray-700 font-medium">
+                            📍 {{ h.ville|default('Ville inconnue') }}
+                        </p>
+
+                        <p class="text-sm text-gray-500 mb-4">
+                            Lieu : {{ h.lieu|default('Non précisé') }}
+                        </p>
+
+                        <div class="text-sm bg-slate-100 p-3 rounded-lg border border-slate-200 mt-3">
+    <span class="block text-slate-900 font-medium">
+        <span class="mr-2">📅</span>Début : {{ h.dateHeureDebut|date('d/m/Y H:i') }}
+    </span>
+                            <span class="block text-slate-900 font-medium mt-1">
+        <span class="mr-2">🏁</span>Fin : {{ h.dateHeureFin|date('d/m/Y H:i') }}
+    </span>
+                        </div>
+
+                        {% if h.organisateur %}
+                            <div class="mt-4 pt-4 border-t text-xs">
+                                <span class="font-bold">Organisé par :</span> {{ h.organisateur.nom }}
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

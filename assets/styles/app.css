@@ -1,0 +1,6 @@
+@layer utilities {
+    /* Force the hidden attribute to override Tailwind display classes */
+    [hidden] {
+        display: none !important;
+    }
+}

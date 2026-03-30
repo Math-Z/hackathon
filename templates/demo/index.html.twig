@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DemoController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper max-w-sm rounded overflow-hidden shadow-lg bg-white text-black">
+        <div class="px-6 py-4">
+            <div class="font-bold text-xl mb-2"><h1>{{ titre_page }}</h1></div>
+            <p class="text-gray-700 text-base">
+            <p> Il est aujourd'hui le {{ "now"|date('d/m/Y') }} </p>
+            {% set Twig_note = "note" %}
+            {{ Twig_note|upper }}
+            <br>
+            {% if connected == false %}
+                <a href="">Vous n'êtes pas connecté : Connect</a>
+            {% else %}
+                <p>Bienvenue!</p>
+            {% endif %}
+            <br>
+            {% if hackathons is empty %}
+                <p>Aucun événement</p>
+            {% endif %}
+
+            {% for hackathon in hackathons %}
+                {% if hackathon.affiche is defined and hackathon.affiche is not null %}
+                    <p>Clé affiche définie pour le hackathon {{ hackathon.id }}</p>
+                {% else %}
+                    <p>Clé affiche non définie pour le hackathon {{ hackathon.id }}</p>
+                {% endif %}
+            {%endfor%}
+            <br>
+            {% for h in hackathons %}
+                {% include 'partials/_card_hackathon.html.twig' with { h: h, loop: loop } %}
+            {% endfor %}
+            {{ asset('../assets/images/img.png') }}
+            {% set description = "<strong> Bienvenue </strong>" %}
+            <br>
+            {{ description }}
+            <br>
+            {{ description|raw }}
+            <br>
+            <p> Utiliser raw peut-être dangereux pour les entrées utilisateurs, pouvant être source de faille XSS</p>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

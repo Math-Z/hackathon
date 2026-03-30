@@ -1,0 +1,9 @@
+{% if loop.first %}
+    <p>{{ loop.length }} hackathons trouvés</p>
+    <span class="badge bg-success">Nouveau</span>
+{% endif %}
+<p>Index : {{ loop.index }}</p>
+<p>{{ h.theme }}</p>
+<p>{{ h.ville }} - {{ h.lieu }}</p>
+<p>{{ h.debut|date("d/m H:i") }} - {{ h.fin|date("d/m H:i") }}</p>
+<br>
